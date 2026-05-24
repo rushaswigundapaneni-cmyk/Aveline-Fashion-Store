@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="en">
+<div id="profileBox" class="profileBox">
+
+<h2>Profile</h2>
+
+<button onclick="login()">
+Login
+</button>
+
+<button onclick="createAccount()">
+Create Account
+</button>
+
+<br><br>
+
+<div id="formArea">
+
+</div>
+
+<button onclick="closeProfile()">
+
+Close
+
+</button>
+
+</div>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Aveline</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+body{
+
+margin:0;
+
+min-height:100vh;
+
+background:
+
+linear-gradient(
+
+rgba(255,255,255,.45),
+
+rgba(255,255,255,.45)
+
+),
+
+url("cal.jpeg");
+
+background-size:
+cover;
+
+background-position:
+center;
+
+background-repeat:
+no-repeat;
+
+background-attachment:
+fixed;
+
+}
+
+
+header{
+
+
+background:#F5D7C4;
+
+
+
+color:black;
+
+padding:20px;
+
+display:flex;
+
+justify-content:space-around;
+
+align-items:center;
+
+flex-wrap:wrap;
+
+}
+
+
+.logo h1{
+
+font-family:
+
+"Lucida Handwriting",
+
+cursive;
+
+font-size:54px;
+
+font-weight:normal;
+
+color:#7A6255;
+
+letter-spacing:3px;
+
+}
+.logo{
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+justify-content:center;
+
+text-align:center;
+
+}
+.categories{
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+gap:14px;
+
+flex-wrap:nowrap;
+
+}
+
+
+
+.categories button{
+
+background:none;
+
+border:none;
+
+font-size:15px;
+
+font-family:
+
+"Georgia";
+
+font-style:italic;
+
+color:#5A4B46;
+
+cursor:pointer;
+
+padding:2px 4px;
+
+white-space:nowrap;
+
+}.categories button:hover{
+
+color:#D29B83;
+
+transform:
+
+translateY(-3px);
+
+}
+.icons{
+
+display:flex;
+
+gap:10px;
+}
+
+.icons button{
+
+padding:10px;
+
+border:none;
+
+cursor:pointer;
+
+border-radius:10px;
+}
+
+.slider{
+
+height:80px;
+
+background:#ff4f81;
+
+overflow:hidden;
+
+position:relative;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:30px;
+
+color:white;
+
+font-weight:bold;
+}
+
+.slide{
+
+position:absolute;
+
+opacity:0;
+
+transition:1s;
+}
+
+.active{
+opacity:1;
+}
+
+.container{
+
+padding:30px;
+
+flex:1;
+
+}
+.add-area{
+
+text-align:center;
+
+margin-bottom:30px;
+}
+
+.add-area input{
+
+padding:12px;
+
+width:220px;
+
+margin:10px;
+
+border-radius:8px;
+
+border:1px solid gray;
+}
+wel
+.add-area button{
+
+padding:12px 20px;
+
+background:black;
+
+color:white;
+
+border:none;
+
+cursor:pointer;
+}
+
+
+.products{
+
+display:grid;
+
+/* 3 ITEMS IN ONE ROW */
+
+grid-template-columns:
+repeat(3,1fr);
+
+gap:30px;
+
+/* CENTER ITEMS */
+
+justify-items:center;
+
+padding:40px 120px;
+
+}
+.card{
+
+width:270px;
+
+text-align:center;
+
+/* THIN BORDER */
+
+border:1px solid #d9d9d9;
+
+padding:20px;
+
+border-radius:12px;
+
+background:
+rgba(255,255,255,.75);
+
+backdrop-filter:
+blur(4px);
+box-shadow:
+
+0 10px 25px
+
+rgba(0,0,0,.08);
+
+transition:.4s;
+
+}
+.card:hover{
+
+transform:
+
+translateY(-8px);
+
+}
+.card img{
+
+width:230px;
+
+height:260px;
+
+object-fit:cover;
+
+
+/* IMAGE BORDER */
+
+border:3px solid #D8BFAA;;
+
+
+/* ROUND CORNERS */
+
+border-radius:12px;
+
+transition:.4s;
+
+cursor:pointer;
+
+}
+
+/* HOVER */
+
+.card img:hover{
+
+transform:scale(1.05);
+
+}/* HOVER */
+
+.card img:hover{
+
+transform:scale(1.05);
+
+}
+
+.card img:hover{
+
+transform:scale(1.08);
+
+}
+
+.card img:hover{
+
+transform:scale(1.08);
+
+}
+
+/* HOVER EFFECT */
+li
+.card img:hover{
+
+transform:scale(1.08);
+
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+
+}
+.card h2{
+
+font-family:
+
+Georgia;
+
+font-size:20px;
+
+color:#6E5A52;
+
+}.price{
+
+color:#ff4f81;
+
+font-size:24px;
+
+margin:10px;
+}
+
+.card button{
+
+padding:10px;
+
+margin:5px;
+
+border:none;
+
+cursor:pointer;
+
+border-radius:8px;
+}
+
+.wishlist{
+
+background:pink;
+}
+
+.cart{
+
+background:black;
+
+color:white;
+}
+
+<style>
+
+all your old css...
+
+
+footer{
+
+text-align:center;
+
+font-size:14px;
+
+padding:18px;
+
+color:#8C7567;
+
+}/* SUBCATEGORY */
+
+.subCategories{
+
+display:none;
+
+position:absolute;
+
+left:20px;
+
+top:320px;
+
+flex-direction:column;
+
+align-items:center;
+
+gap:25px;
+
+width:120px;
+
+z-index:100;
+
+}
+
+
+.subCategories div{
+
+background:white;
+
+width:100px;
+
+padding:12px;
+
+text-align:center;
+
+border-radius:14px;
+
+cursor:pointer;
+
+box-shadow:0 0 8px lightgray;
+
+}
+
+
+.subCategories div:hover{
+
+transform:scale(1.06);
+
+}
+
+
+.subCategories p{
+
+font-size:13px;
+
+margin-top:8px;
+
+}.subCategories div{
+
+background:white;
+
+width:90px;
+
+padding:10px;
+
+text-align:center;
+
+border-radius:12px;
+
+cursor:pointer;
+
+box-shadow:0 0 10px lightgray;
+
+}
+
+.subCategories div:hover{
+
+transform:scale(1.08);
+
+}
+
+.subCategories p{
+
+font-size:12px;
+
+}
+
+.subCategories div{
+
+font-size:28px;
+
+}
+.kidsSub{
+
+display:none;
+
+position:absolute;
+
+left:20px;
+
+top:380px;
+
+flex-direction:column;
+
+gap:25px;
+
+width:120px;
+
+}
+
+
+.kidsSub div{
+
+background:white;
+
+padding:12px;
+
+text-align:center;
+
+border-radius:14px;
+
+cursor:pointer;
+
+box-shadow:0 0 8px lightgray;
+
+}
+
+
+.kidsSub div:hover{
+
+transform:scale(1.05);
+
+}
+
+
+.kidsSub p{
+
+font-size:13px;
+
+}
+.subCategories h3{
+
+text-align:center;
+
+margin-bottom:15px;
+
+color:#ff4f81;
+
+}
+.card{
+
+padding:20px;
+
+}
+
+
+/* PROFILE POPUP */
+
+.profileBox{
+
+display:none;
+
+position:fixed;
+
+top:50%;
+
+left:50%;
+
+transform:translate(-50%,-50%);
+
+background:white;
+
+padding:30px;
+
+width:350px;
+
+border-radius:20px;
+
+box-shadow:0 0 20px gray;
+
+z-index:999;
+
+}
+
+
+.profileBox input{
+
+width:100%;
+
+padding:12px;
+
+margin:8px 0;
+
+}
+
+
+.profileBox button{
+
+padding:10px 18px;
+
+margin:8px;
+
+cursor:pointer;
+
+}
+.about{
+
+width:75%;
+
+margin:120px auto;
+
+padding:60px;
+
+background:
+
+rgba(255,255,255,.55);
+
+backdrop-filter:
+
+blur(8px);
+
+border-radius:35px;
+
+}
+
+.about h2{
+
+font-size:40px;
+
+color:#ff4f81;
+
+margin-bottom:25px;
+
+}
+
+
+.about p{
+
+width:80%;
+
+margin:auto;
+
+line-height:2.5;
+
+font-size:20px;
+
+}
+</style>
+</style>
+
+
+</head>
+
+<body>
+<div
+id="profileBox"
+
+style="
+
+display:none;
+
+position:fixed;
+
+top:50%;
+
+left:50%;
+
+transform:
+translate(-50%,-50%);
+
+background:white;
+
+padding:30px;
+
+border-radius:20px;
+
+box-shadow:
+0 0 20px gray;
+
+z-index:999;
+
+">
+
+<h2>
+
+Profile
+
+</h2>
+
+<br>
+
+<button
+onclick=
+"login()">
+
+Login
+
+</button>
+
+<button
+onclick=
+"createAccount()">
+
+Create Account
+
+</button>
+
+<br><br>
+
+<div
+id="form">
+
+</div>
+
+</div>
+
+<header>
+
+<div class="logo">
+
+<h1>Aveline</h1>
+
+<p>
+        ✨ Own Your Look ✨ 
+</p>
+
+</div>
+
+<div class="categories">
+
+<button onclick="showCategory('all')">
+All
+</button>
+
+<button onclick="showCategory('men')">
+Men
+</button>
+
+<button onclick="showCategory('women')">
+Women
+</button>
+
+<button onclick="showCategory('kids')">
+
+Kids
+
+</button>
+
+
+<button onclick="showCategory('footwear')">
+
+Foot Wear
+
+</button>
+
+
+<button onclick="showCategory('accessories')">
+
+Ad Ons
+
+</button>
+<div class="icons">
+
+
+<button
+onclick=
+"showWishlist()">
+
+❤️ Wishlist
+(
+
+<span id="wishCount">
+
+0
+
+</span>
+
+)
+
+</button>
+
+
+<button
+onclick=
+"showCart()">
+
+🛒 Cart
+(
+
+<span id="count">
+
+0
+
+</span>
+
+)
+
+</button>
+
+
+<button
+onclick=
+"openProfile()">
+
+👤 Profile
+
+</button>
+
+</div>
+</div>
+
+</header>
+<div
+class="kidsSub"
+
+id="kidsSub">
+
+<div
+onclick="showKids('girls')">
+
+👧
+
+<p>
+
+Girls
+
+</p>
+
+</div>
+
+<div
+onclick="showKids('boys')">
+
+👦
+
+<p>
+
+Boys
+
+</p>
+
+</div>
+
+</div>
+<div
+class="subCategories"
+id="subCategories">
+<h3>
+
+✨ Ad Ons
+
+</h3>
+
+<div onclick="showAccessory('bags')">
+
+👜
+
+<p>
+
+Hand Bags
+
+</p>
+
+</div>
+
+
+<div onclick="showAccessory('belts')">
+
+👔
+
+<p>
+
+Belts
+
+</p>
+
+</div>
+
+
+<div onclick="showAccessory('watches')">
+
+⌚
+
+<p>
+
+Watches
+
+</p>
+
+</div>
+
+
+<div onclick="showAccessory('jewels')">
+
+💎
+
+<p>
+
+Anti Tarnish
+
+</p>
+
+</div>
+
+</div>
+</div>
+
+
+
+<div class="slider">
+
+<div class="slide active">
+🔥 Flat 50% OFF
+</div>
+
+<div class="slide">
+👗 New Women's Collection
+</div>
+
+<div class="slide">
+👜 Buy 1 Get 1 Accessories
+</div>
+
+<div class="slide">
+🧒 Kids Fashion Sale
+</div>
+
+</div>
+
+
+
+<div class="container">
+
+<div
+class="add-area"
+id="womenAddArea">
+
+</div>
+
+<div
+class="products"
+id="products">
+
+</div>
+<div
+id="aboutUs"
+
+style="display:none;">
+
+<section class="about">
+
+<h2>
+
+About Us
+
+</h2>
+
+<p>
+
+Welcome to Aveline ✨
+
+
+We create stylish fashion collections with premium quality and affordable trends.
+
+✔ Fast Delivery
+
+
+✔ Premium Quality
+
+
+✔ Easy Returns
+
+
+✔ Trendy Collections
+
+Thank you for choosing us ❤️
+
+</p>
+
+</section>
+
+</div>
+
+</div>
+<div
+id="aboutUs"
+
+class="about">
+
+<h2>
+
+About Us
+
+</h2>
+
+<p>
+
+Welcome to Aveline ✨
+
+We provide stylish fashion, premium accessories and trendy collections.
+
+✔ Fast Delivery
+
+✔ Premium Quality
+
+✔ Easy Returns
+
+✔ Affordable Fashion
+
+Thank you for choosing us ❤️
+
+</p>
+
+</div>
+<footer>
+Aveline Store created by Rushaswi Gundapaneni✨ © 2026
+
+</footer>
+
+
+
+<script>
+
+let cart=[]
+let wishlist=[]
+
+let products={
+
+men:[
+
+{
+name:"Classic Shirt",
+price:"$100",
+image:
+"shirt.jpg"
+},
+
+{
+name:"Denim Jacket",
+price:"$95",
+image:
+"denim.jpg"
+}
+
+],
+
+
+
+women:[
+
+{
+name:"Dress",
+price:"$80",
+image:
+"dress.jpg"
+},
+
+{
+name:"coord set",
+price:"$100",
+image:
+"cord.jpg"
+}
+
+],
+
+
+kids:[
+
+{
+
+type:"girls",
+
+name:"Girls Dress",
+
+price:"$60",
+
+image:
+"girls.jpg"
+
+},
+
+{
+
+type:"girls",
+
+name:"Girls Party Wear",
+
+price:"$70",
+
+image:
+"dressg.jpg"
+
+},
+
+{
+
+type:"boys",
+
+name:"Boys Casual Wear",
+
+price:"$90",
+
+image:
+"boys.jpg"
+
+},
+
+{
+
+type:"boys",
+
+name:"Boys Hoodie",
+
+price:"$110",
+
+image:
+"hoodie.jpg"
+
+}
+
+],
+footwear:[
+
+{
+
+name:"Sports Shoes",
+
+price:"$120",
+
+image:
+"puma.jpg"
+
+},
+
+{
+
+name:"Casual Sneakers",
+
+price:"$130",
+
+image:
+"adidas.jpg"
+
+},
+
+{
+
+name:"High Heels",
+
+price:"$110",
+
+image:
+"heels.jpg"
+
+},
+
+{
+
+name:"Sandals",
+
+price:"$100",
+
+image:
+"sandals.jpg"
+
+}
+
+],
+
+accessories:[
+
+
+/* HANDBAGS */
+
+{
+
+type:"bags",
+
+name:"Luxury Hand Bag",
+
+price:"$30",
+
+image:
+"koras.jpg"
+
+},
+
+{
+
+type:"bags",
+
+name:"Mini Hand Bag",
+
+price:"$60",
+
+image:
+"minibag.jpg"
+
+},
+
+{
+
+type:"bags",
+
+name:"Designer Bag",
+
+price:"$40",
+
+image:
+"designer.jpg"
+
+},
+
+{
+
+type:"bags",
+
+name:"Travel Hand Bag",
+
+price:"$90",
+
+image:
+"travel.jpg"
+
+},
+
+
+
+/* BELTS */
+
+{
+
+type:"belts",
+
+name:"Leather Belt",
+
+price:"$40",
+
+image:
+"belt.jpg"
+
+},
+
+
+
+/* WATCHES */
+
+{
+
+type:"watches",
+
+name:"Classic Watch(women)",
+
+price:"₹$190",
+
+image:
+"casio.jpg"
+
+},
+
+{
+
+type:"watches",
+
+name:"Men's Watch",
+
+price:"$150",
+
+image:
+"watch.jpg"
+
+},
+
+
+
+/* JEWELLERY */
+
+{
+
+type:"jewels",
+
+name:"Anti Tarnish chains",
+
+price:"$90",
+
+image:
+"jewlery.jpg"
+
+}
+
+]}
+
+
+function showCategory(category){
+
+let display=
+document.getElementById(
+"products"
+)
+
+display.innerHTML=""
+document
+.getElementById(
+"kidsSub"
+)
+
+.style.display=
+"none"
+document
+.getElementById(
+"aboutUs"
+)
+
+.style.display=
+"none"
+
+if(category==="all"){
+if(category==="footwear"){
+
+products
+.footwear
+
+.forEach(
+
+showItem
+
+)
+
+return
+
+}
+
+for(let type in products){
+
+products[type].forEach(item=>{
+
+display.innerHTML+=`
+
+<div class="card">
+
+<img src="${item.image}">
+
+<h2>
+
+${item.name}
+
+</h2>
+
+<div class="price">
+
+${item.price}
+
+</div>
+
+<button
+
+class="wishlist"
+
+onclick=
+"addWishlist(
+'${item.name}'
+)"
+
+>
+<button
+onclick=
+"showWishlist()">
+
+❤️ Wishlist
+(
+
+<span id="wishCount">
+
+0
+
+</span>
+
+)
+
+</button>
+</button>
+
+
+<button
+
+class="cart"
+
+onclick=
+"addCart(
+'${item.name}'
+)"
+
+>
+
+🛒 Add To Cart
+
+</button>
+</div>
+
+`
+
+})
+
+}
+
+}
+
+
+else{
+
+products[category]
+
+.forEach(item=>{
+
+display.innerHTML+=`
+
+<div class="card">
+
+<img src="${item.image}">
+
+<h2>
+
+${item.name}
+
+</h2>
+
+<div class="price">
+
+${item.price}
+
+</div>
+
+<button
+
+class="wish"
+
+onclick=
+"addWishlist(
+'${item.name}'
+)"
+
+>
+
+❤️ Wishlist
+
+</button>
+
+
+<button
+
+class="cart"
+
+onclick=
+"addCart(
+'${item.name}'
+)"
+
+>
+
+🛒 Add To Cart
+
+</button>
+<button
+onclick=
+"openProfile()">
+
+👤 Profile
+
+</button>
+</div>
+
+`
+
+})
+
+}
+
+}
+function showAccessoryType(type){
+
+let display=
+document.getElementById(
+"products"
+)
+
+display.innerHTML=""
+if(category==="accessories"){
+if(category==="kids"){
+
+document
+.getElementById(
+"kidsSub"
+)
+
+.style.display=
+"flex"
+
+
+document
+.getElementById(
+"subCategories"
+)
+
+.style.display=
+"none"
+
+return
+
+}
+
+document
+.getElementById(
+"subCategories"
+)
+
+.style.display=
+"flex"
+
+return
+
+}
+
+
+document
+.getElementById(
+"subCategories"
+)
+
+.style.display=
+"none"
+
+
+
+products.accessories
+
+.filter(
+
+item=>
+
+item.type===type
+
+)
+
+.forEach(
+
+showItem
+
+)
+
+}
+
+function openAccessories(){
+
+document
+.getElementById(
+"subCategories"
+)
+
+.style.display=
+"flex"
+
+}
+
+
+
+function showAccessory(type){
+
+let display=
+document.getElementById(
+"products"
+)
+
+display.innerHTML=""
+
+
+products
+.accessories
+
+.filter(
+
+item=>
+
+item.type===type
+
+)
+
+.forEach(item=>{
+
+display.innerHTML+=`
+
+<div class="card">
+
+<img src="${item.image}">
+
+<h2>
+
+${item.name}
+
+</h2>
+
+<div class="price">
+
+${item.price}
+
+</div>
+
+<button class="wishlist">
+
+❤️ Wishlist
+
+</button>
+
+<button class="cart">
+
+Add To Cart
+
+</button>
+
+</div>
+
+`
+
+})
+
+}
+function showKids(type){
+
+let display=
+document.getElementById(
+"products"
+)
+
+display.innerHTML=""
+
+
+products
+.kids
+
+.filter(
+
+item=>
+
+item.type===type
+
+)
+
+.forEach(
+
+showItem
+
+)
+
+}
+function addCart(name){
+
+cart.push(name)
+
+document
+.getElementById(
+"count"
+)
+
+.innerText=
+
+cart.length
+
+
+alert(
+
+name+
+
+" added to Cart"
+
+)
+
+}
+
+
+
+function addWishlist(name){
+
+wishlist.push(name)
+
+document
+.getElementById(
+"wishCount"
+)
+
+.innerText=
+
+wishlist.length
+
+
+alert(
+
+name+
+
+" added to Wishlist"
+
+)
+
+}
+
+
+
+function showCart(){
+
+alert(
+
+cart.join("\n")
+
+
+
+)
+
+}
+
+
+
+function showWishlist(){
+
+alert(
+
+wishlist.join("\n")
+
+)
+
+}
+if(category==="all"){
+
+document
+.getElementById(
+"aboutUs"
+)
+
+.style.display=
+"block"
+
+}
+showCategory(
+"all"
+)
+</script>
+
+</body>
+
+</html>
